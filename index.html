@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إسبانيتي | تعلم الإسبانية بذكاء</title>
+<meta name="theme-color" content="#0057B8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#0057B8;
+  --blue-dark:#003d85;
+  --gold:#FFC400;
+  --green:#28A745;
+  --red:#E63946;
+  --bg1:#eef3fb;
+  --bg2:#dde9f9;
+  --card-bg:rgba(255,255,255,0.55);
+  --card-border:rgba(255,255,255,0.65);
+  --text:#0d1b2a;
+  --text-soft:#4a5a6a;
+  --shadow:0 8px 32px rgba(0,60,120,0.15);
+  --radius:22px;
+}
+body.dark{
+  --bg1:#050b16;
+  --bg2:#0c1930;
+  --card-bg:rgba(20,30,50,0.55);
+  --card-border:rgba(255,255,255,0.12);
+  --text:#eef3fb;
+  --text-soft:#9fb0c3;
+  --shadow:0 8px 32px rgba(0,0,0,0.45);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Tajawal', sans-serif;
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--text);
+  min-height:100vh;
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0,87,184,0.18), transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(255,196,0,0.18), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(40,167,69,0.15), transparent 45%);
+}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+::-webkit-scrollbar{width:8px;}
+::-webkit-scrollbar-thumb{background:var(--blue); border-radius:10px;}
+
+/* ---------- layout ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px;
+  background:var(--card-bg);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--card-border);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.35rem;}
+.brand .flag{
+  width:42px; height:30px; border-radius:6px;
+  background:linear-gradient(#AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75% 100%);
+  box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+  animation:flagSway 4s ease-in-out infinite;
+}
+.brand .flag::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(115deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  animation:flagShine 5s ease-in-out infinite;
+}
+@keyframes flagSway{0%,100%{transform:rotate(0deg);} 50%{transform:rotate(-3deg);}}
+@keyframes flagShine{0%,100%{transform:translateX(-120%);} 50%{transform:translateX(120%);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+.brand small{display:block; font-size:.65rem; font-weight:400; color:var(--text-soft);}
+.top-actions{display:flex; align-items:center; gap:10px;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%;
+  border:1px solid var(--card-border);
+  background:var(--card-bg);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.1rem;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.icon-btn:hover{transform:translateY(-3px) scale(1.05); box-shadow:var(--shadow);}
+.streak-pill{
+  display:flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:30px;
+  background:linear-gradient(135deg, var(--gold), #ffdd66);
+  color:#3a2a00; font-weight:700; font-size:.85rem;
+  box-shadow:var(--shadow);
+}
+
+nav.tabs{
+  display:flex; gap:8px; overflow-x:auto;
+  padding:12px 18px; position:sticky; top:70px; z-index:40;
+  background:transparent;
+}
+nav.tabs::-webkit-scrollbar{display:none;}
+.tab-btn{
+  flex:0 0 auto;
+  padding:10px 18px; border-radius:16px;
+  border:1px solid var(--card-border);
+  background:var(--card-bg);
+  backdrop-filter:blur(14px);
+  font-weight:700; font-size:.9rem;
+  color:var(--text-soft);
+  transition:all .25s ease;
+  white-space:nowrap;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+  color:#fff; box-shadow:var(--shadow);
+  transform:translateY(-2px);
+}
+.tab-btn:hover:not(.active){transform:translateY(-2px); color:var(--blue);}
+
+main{max-width:980px; margin:0 auto; padding:10px 18px 60px;}
+.page{animation:fadeIn .45s ease;}
+@keyframes fadeIn{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+.glass-card{
+  background:var(--card-bg);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px;
+}
+.grid{display:grid; gap:16px;}
+.grid.cols-2{grid-template-columns:1fr 1fr;}
+.grid.cols-3{grid-template-columns:repeat(3,1fr);}
+@media(max-width:720px){ .grid.cols-2, .grid.cols-3{grid-template-columns:1fr;} }
+
+/* ---------- home ---------- */
+.hero{
+  text-align:center; padding:34px 20px 26px;
+  border-radius:var(--radius);
+  background:linear-gradient(135deg, rgba(0,87,184,0.92), rgba(0,61,133,0.92));
+  color:#fff; position:relative; overflow:hidden; margin-bottom:20px;
+}
+.hero::after{
+  content:"¡Hola! Bienvenido";
+  position:absolute; bottom:-18px; right:-10px;
+  font-size:3.4rem; font-weight:900; opacity:.09;
+  white-space:nowrap;
+}
+.hero h1{font-size:1.9rem; font-weight:900; margin-bottom:6px;}
+.hero p{opacity:.9; font-size:.95rem;}
+.stats-row{display:flex; gap:14px; justify-content:center; margin-top:20px; flex-wrap:wrap;}
+.stat-chip{
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:10px 18px; border-radius:16px; min-width:100px;
+}
+.stat-chip b{display:block; font-size:1.3rem;}
+.stat-chip span{font-size:.75rem; opacity:.85;}
+
+.of-day{position:relative; overflow:hidden;}
+.of-day .tagline{
+  display:inline-block; font-size:.75rem; font-weight:800; color:var(--blue);
+  background:rgba(0,87,184,0.12); padding:4px 12px; border-radius:20px; margin-bottom:10px;
+}
+.of-day h2{font-size:1.6rem; font-weight:900;}
+.of-day .ar{color:var(--text-soft); font-size:1.05rem; margin-top:4px;}
+.of-day .ex{margin-top:12px; font-style:italic; color:var(--text-soft); font-size:.9rem;}
+
+.cta-row{display:flex; gap:14px; margin-top:18px; flex-wrap:wrap;}
+.btn{
+  padding:13px 22px; border-radius:16px; border:none; font-weight:800; font-size:.95rem;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover{transform:translateY(-3px); box-shadow:var(--shadow);}
+.btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:#fff;}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#e6ac00); color:#3a2a00;}
+.btn.green{background:linear-gradient(135deg,var(--green),#1e7a35); color:#fff;}
+.btn.ghost{background:transparent; border:1.5px solid var(--card-border); color:var(--text);}
+.btn.sm{padding:8px 14px; font-size:.8rem; border-radius:12px;}
+
+/* speaker button */
+.spk{
+  width:38px; height:38px; border-radius:50%; border:none;
+  background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:#fff;
+  display:inline-flex; align-items:center; justify-content:center; font-size:1rem;
+  transition:transform .2s ease;
+  flex:0 0 auto;
+}
+.spk:hover{transform:scale(1.12);}
+.spk.playing{animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,87,184,.5);} 50%{box-shadow:0 0 0 10px rgba(0,87,184,0);}}
+
+/* ---------- dictionary ---------- */
+.search-bar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+input[type=text], select{
+  padding:12px 16px; border-radius:14px; border:1px solid var(--card-border);
+  background:var(--card-bg); color:var(--text); font-family:inherit; font-size:.9rem;
+  backdrop-filter:blur(10px);
+}
+input[type=text]{flex:1; min-width:180px;}
+.word-card{
+  display:flex; align-items:center; gap:14px; padding:16px;
+  border-radius:18px; background:var(--card-bg); border:1px solid var(--card-border);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.word-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+.word-main{flex:1;}
+.word-main .es{font-weight:800; font-size:1.15rem; color:var(--blue);}
+body.dark .word-main .es{color:#7fb2ff;}
+.word-main .ar{color:var(--text-soft); font-size:.95rem;}
+.word-main .cat-tag{
+  display:inline-block; margin-top:6px; font-size:.7rem; font-weight:700;
+  background:rgba(40,167,69,0.15); color:var(--green); padding:2px 10px; border-radius:10px;
+}
+.fav-btn{background:none; border:none; font-size:1.3rem; color:#ccc; transition:transform .2s ease;}
+.fav-btn.active{color:var(--gold); transform:scale(1.2);}
+
+.cat-pills{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+.pill{
+  padding:7px 14px; border-radius:20px; font-size:.8rem; font-weight:700;
+  border:1px solid var(--card-border); background:var(--card-bg); color:var(--text-soft);
+}
+.pill.active{background:var(--green); color:#fff; border-color:var(--green);}
+
+/* ---------- sentences ---------- */
+.sent-card{padding:16px 18px; border-radius:18px; background:var(--card-bg); border:1px solid var(--card-border); margin-bottom:12px; display:flex; align-items:center; gap:14px;}
+.sent-main .es{font-weight:700; font-size:1.05rem;}
+.sent-main .ar{color:var(--text-soft); font-size:.9rem; margin-top:3px;}
+.grammar-tag{font-size:.68rem; font-weight:800; color:var(--blue); background:rgba(0,87,184,.12); padding:2px 9px; border-radius:10px; display:inline-block; margin-bottom:4px;}
+
+/* ---------- stories ---------- */
+.story-card{margin-bottom:18px; padding:22px;}
+.story-card h3{font-size:1.3rem; font-weight:900; color:var(--blue);}
+body.dark .story-card h3{color:#7fb2ff;}
+.story-card h4{font-size:1rem; color:var(--text-soft); font-weight:500; margin-bottom:14px;}
+.story-text{line-height:2; font-size:1.02rem;}
+.story-text.ar{margin-top:14px; padding-top:14px; border-top:1px dashed var(--card-border); color:var(--text-soft);}
+.story-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+.lock-mode{
+  position:fixed; inset:0; z-index:200; display:none;
+  background:linear-gradient(160deg,var(--blue-dark),#001a3d);
+  color:#fff; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:30px;
+}
+.lock-mode.show{display:flex;}
+.lock-mode .disc{
+  width:150px; height:150px; border-radius:50%;
+  background:conic-gradient(var(--gold),var(--green),var(--blue),var(--gold));
+  margin-bottom:26px; animation:spin 6s linear infinite;
+  display:flex; align-items:center; justify-content:center; font-size:2.6rem; box-shadow:0 0 60px rgba(255,196,0,.35);
+}
+.lock-mode h2{font-size:1.4rem; margin-bottom:8px;}
+.lock-mode p{opacity:.75; max-width:320px; margin-bottom:24px;}
+
+/* ---------- quiz ---------- */
+.quiz-setup .type-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px;}
+@media(max-width:600px){.quiz-setup .type-grid{grid-template-columns:1fr;}}
+.type-card{
+  padding:16px; border-radius:16px; border:2px solid var(--card-border); background:var(--card-bg); text-align:center; font-weight:700;
+  transition:all .2s ease;
+}
+.type-card:hover{border-color:var(--blue); transform:translateY(-3px);}
+.type-card .emoji{font-size:1.8rem; display:block; margin-bottom:6px;}
+.quiz-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;}
+.timer-ring{
+  width:52px; height:52px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; border:4px solid var(--gold); color:var(--gold); font-size:.95rem;
+}
+.progress-bar{height:8px; border-radius:6px; background:rgba(0,0,0,.08); overflow:hidden; margin-bottom:20px;}
+.progress-bar > div{height:100%; background:linear-gradient(90deg,var(--blue),var(--green)); transition:width .3s ease;}
+.q-text{font-size:1.4rem; font-weight:900; text-align:center; margin:18px 0 22px;}
+.options-grid{display:grid; gap:12px;}
+.opt-btn{
+  padding:16px; border-radius:16px; border:2px solid var(--card-border); background:var(--card-bg);
+  font-size:1rem; font-weight:700; text-align:center; transition:all .2s ease;
+}
+.opt-btn:hover{border-color:var(--blue); transform:scale(1.02);}
+.opt-btn.correct{background:rgba(40,167,69,.25); border-color:var(--green);}
+.opt-btn.wrong{background:rgba(230,57,70,.25); border-color:var(--red);}
+.type-answer input{width:100%; padding:16px; font-size:1.1rem; text-align:center; border-radius:16px;}
+.result-box{text-align:center; padding:30px 20px;}
+.result-box .big{font-size:3rem; font-weight:900; color:var(--gold);}
+.confetti-emoji{font-size:2.4rem; margin-bottom:10px;}
+
+/* ---------- points ---------- */
+.level-ring{
+  width:130px; height:130px; border-radius:50%; margin:0 auto 14px;
+  background:conic-gradient(var(--gold) calc(var(--pct,0)*1%), rgba(0,0,0,.08) 0);
+  display:flex; align-items:center; justify-content:center; position:relative;
+}
+.level-ring::before{
+  content:""; position:absolute; inset:10px; border-radius:50%; background:var(--card-bg); backdrop-filter:blur(10px);
+}
+.level-ring span{position:relative; z-index:1; font-size:1.6rem; font-weight:900;}
+.badge-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;}
+.badge{
+  flex:1; min-width:110px; text-align:center; padding:16px 10px; border-radius:16px;
+  background:var(--card-bg); border:1px solid var(--card-border);
+}
+.badge .n{font-size:1.5rem; font-weight:900; color:var(--blue);}
+body.dark .badge .n{color:#7fb2ff;}
+.badge .l{font-size:.75rem; color:var(--text-soft); margin-top:2px;}
+
+.empty{text-align:center; padding:40px 20px; color:var(--text-soft);}
+footer.appfoot{text-align:center; padding:20px; color:var(--text-soft); font-size:.8rem;}
+.offline-banner{
+  display:none; text-align:center; padding:8px; background:var(--red); color:#fff; font-size:.8rem; font-weight:700;
+}
+.offline-banner.show{display:block;}
+/* ---------- splash / first-launch screen ---------- */
+.splash{
+  position:fixed; inset:0; z-index:500;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 30% 20%, #7a0f13, #3d0709 55%, #050b16 100%);
+  color:#fff; text-align:center; padding:30px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+.splash.hide{opacity:0; visibility:hidden; pointer-events:none;}
+.splash-flag{
+  width:120px; height:80px; border-radius:16px; margin-bottom:28px;
+  background:linear-gradient(#AA151B 0 25%, #F1BF00 25% 75%, #AA151B 75% 100%);
+  box-shadow:0 25px 70px rgba(0,0,0,.5);
+  animation:floatFlag 3s ease-in-out infinite;
+}
+@keyframes floatFlag{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-12px) rotate(-2deg);}}
+.splash h1{font-size:2.3rem; font-weight:900; margin-bottom:10px; letter-spacing:.3px;}
+.splash p{opacity:.85; margin-bottom:32px; max-width:340px; line-height:1.7;}
+.splash-loader{width:200px; height:5px; border-radius:10px; background:rgba(255,255,255,.18); overflow:hidden; margin-bottom:28px;}
+.splash-loader > div{height:100%; width:0%; background:linear-gradient(90deg,var(--gold),#fff); animation:loadBar 1.7s ease forwards;}
+@keyframes loadBar{to{width:100%;}}
+.splash-start{opacity:0; animation:fadeInUp .5s ease 1.5s forwards;}
+@keyframes fadeInUp{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important;}}
+</style>
+</head>
+<body>
+
+<div class="splash" id="splashScreen">
+  <div class="splash-flag"></div>
+  <h1>إسبانيتي</h1>
+  <p>منصة احترافية لتعلم اللغة الإسبانية خطوة بخطوة — كلمات، جمل، قصص، واختبارات تفاعلية في مكان واحد</p>
+  <div class="splash-loader"><div></div></div>
+  <button class="btn gold splash-start" id="splashStart">ابدأ التعلم ←</button>
+</div>
+
+<div class="offline-banner" id="offlineBanner">أنت الآن غير متصل بالإنترنت — التطبيق يعمل من الذاكرة المحلية 📴</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="flag"></div>
+    <div>إسبانيتي<small>Español para todos</small></div>
+  </div>
+  <div class="top-actions">
+    <div class="streak-pill">🔥 <span id="streakTop">0</span> يوم</div>
+    <button class="icon-btn" id="themeBtn" title="تبديل الوضع">🌙</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab-btn" data-page="home">🏠 الرئيسية</button>
+  <button class="tab-btn" data-page="dictionary">📖 القاموس</button>
+  <button class="tab-btn" data-page="sentences">💬 الجمل</button>
+  <button class="tab-btn" data-page="stories">📚 القصص</button>
+  <button class="tab-btn" data-page="quiz">🧠 الاختبار</button>
+  <button class="tab-btn" data-page="points">🏆 النقاط</button>
+</nav>
+
+<main id="app"></main>
+
+<div class="lock-mode" id="lockMode">
+  <div class="disc">🔊</div>
+  <h2 id="lockTitle">وضع الاستماع فقط</h2>
+  <p id="lockSub">أغلق الشاشة واستمع بهدوء... تصفح مقفل الآن.</p>
+  <button class="btn gold" id="lockStop">⏹ إيقاف والخروج</button>
+</div>
+
+<footer class="appfoot">© جميع الحقوق محفوظة بالشراكة مع فارس المرضي · إسبانيتي 🇪🇸</footer>
+
+<script>
+/* =========================================================
+   DATA
+========================================================= */
+const WORDS = [
+{id:1,es:"Hola",ar:"مرحبا",cat:"تحيات",example:"¡Hola! ¿Cómo estás?"},
+{id:2,es:"Adiós",ar:"وداعا",cat:"تحيات",example:"Adiós, nos vemos mañana."},
+{id:3,es:"Buenos días",ar:"صباح الخير",cat:"تحيات",example:"Buenos días, ¿qué tal?"},
+{id:4,es:"Buenas tardes",ar:"مساء الخير",cat:"تحيات",example:"Buenas tardes a todos."},
+{id:5,es:"Buenas noches",ar:"تصبح على خير",cat:"تحيات",example:"Buenas noches, que duermas bien."},
+{id:6,es:"Gracias",ar:"شكرا",cat:"تحيات",example:"Muchas gracias por tu ayuda."},
+{id:7,es:"De nada",ar:"عفوا",cat:"تحيات",example:"De nada, fue un placer."},
+{id:8,es:"Por favor",ar:"من فضلك",cat:"تحيات",example:"Ayúdame, por favor."},
+{id:9,es:"Lo siento",ar:"آسف",cat:"تحيات",example:"Lo siento mucho por el error."},
+{id:10,es:"Bienvenido",ar:"أهلا وسهلا",cat:"تحيات",example:"Bienvenido a mi casa."},
+{id:11,es:"¿Qué tal?",ar:"كيف الحال؟",cat:"تحيات",example:"¿Qué tal tu día?"},
+{id:12,es:"Hasta luego",ar:"إلى اللقاء",cat:"تحيات",example:"Hasta luego, amigo."},
+{id:13,es:"Encantado",ar:"تشرفت بمعرفتك",cat:"تحيات",example:"Encantado de conocerte."},
+{id:14,es:"Perdón",ar:"عفوا",cat:"تحيات",example:"Perdón, ¿dónde está el baño?"},
+{id:15,es:"Buena suerte",ar:"بالتوفيق",cat:"تحيات",example:"Buena suerte en tu examen."},
+
+{id:16,es:"Madre",ar:"أم",cat:"عائلة",example:"Mi madre es muy amable."},
+{id:17,es:"Padre",ar:"أب",cat:"عائلة",example:"Mi padre trabaja mucho."},
+{id:18,es:"Hermano",ar:"أخ",cat:"عائلة",example:"Tengo un hermano mayor."},
+{id:19,es:"Hermana",ar:"أخت",cat:"عائلة",example:"Mi hermana estudia medicina."},
+{id:20,es:"Hijo",ar:"ابن",cat:"عائلة",example:"Su hijo tiene diez años."},
+{id:21,es:"Hija",ar:"ابنة",cat:"عائلة",example:"Mi hija juega en el parque."},
+{id:22,es:"Abuelo",ar:"جد",cat:"عائلة",example:"Mi abuelo cuenta historias."},
+{id:23,es:"Abuela",ar:"جدة",cat:"عائلة",example:"Mi abuela cocina muy bien."},
+{id:24,es:"Tío",ar:"عم / خال",cat:"عائلة",example:"Mi tío vive en Madrid."},
+{id:25,es:"Tía",ar:"عمة / خالة",cat:"عائلة",example:"Mi tía es doctora."},
+{id:26,es:"Primo",ar:"ابن عم / خال",cat:"عائلة",example:"Mi primo viene de visita."},
+{id:27,es:"Esposo",ar:"زوج",cat:"عائلة",example:"Su esposo es ingeniero."},
+{id:28,es:"Esposa",ar:"زوجة",cat:"عائلة",example:"Mi esposa es profesora."},
+{id:29,es:"Familia",ar:"عائلة",cat:"عائلة",example:"Mi familia es grande."},
+{id:30,es:"Amigo",ar:"صديق",cat:"عائلة",example:"Es mi mejor amigo."},
+
+{id:31,es:"Agua",ar:"ماء",cat:"طعام",example:"Bebo agua todos los días."},
+{id:32,es:"Pan",ar:"خبز",cat:"طعام",example:"Como pan por la mañana."},
+{id:33,es:"Leche",ar:"حليب",cat:"طعام",example:"Me gusta la leche fría."},
+{id:34,es:"Manzana",ar:"تفاحة",cat:"طعام",example:"Una manzana roja y dulce."},
+{id:35,es:"Arroz",ar:"أرز",cat:"طعام",example:"El arroz con pollo es rico."},
+{id:36,es:"Pollo",ar:"دجاج",cat:"طعام",example:"Cociné pollo para la cena."},
+{id:37,es:"Pescado",ar:"سمك",cat:"طعام",example:"El pescado fresco es delicioso."},
+{id:38,es:"Café",ar:"قهوة",cat:"طعام",example:"Tomo café cada mañana."},
+{id:39,es:"Té",ar:"شاي",cat:"طعام",example:"Prefiero el té por la tarde."},
+{id:40,es:"Azúcar",ar:"سكر",cat:"طعام",example:"No pongo azúcar en el café."},
+{id:41,es:"Sal",ar:"ملح",cat:"طعام",example:"La sopa necesita más sal."},
+{id:42,es:"Fruta",ar:"فاكهة",cat:"طعام",example:"Como fruta después de comer."},
+{id:43,es:"Verdura",ar:"خضار",cat:"طعام",example:"Las verduras son saludables."},
+{id:44,es:"Huevo",ar:"بيضة",cat:"طعام",example:"Desayuno un huevo cada día."},
+{id:45,es:"Queso",ar:"جبن",cat:"طعام",example:"Me encanta el queso español."},
+
+{id:46,es:"Rojo",ar:"أحمر",cat:"ألوان",example:"El coche es rojo."},
+{id:47,es:"Azul",ar:"أزرق",cat:"ألوان",example:"El cielo es azul."},
+{id:48,es:"Verde",ar:"أخضر",cat:"ألوان",example:"La hierba es verde."},
+{id:49,es:"Amarillo",ar:"أصفر",cat:"ألوان",example:"El sol es amarillo."},
+{id:50,es:"Negro",ar:"أسود",cat:"ألوان",example:"Tengo un gato negro."},
+{id:51,es:"Blanco",ar:"أبيض",cat:"ألوان",example:"La nieve es blanca."},
+{id:52,es:"Gris",ar:"رمادي",cat:"ألوان",example:"El cielo está gris hoy."},
+{id:53,es:"Naranja",ar:"برتقالي",cat:"ألوان",example:"Me gusta el color naranja."},
+{id:54,es:"Morado",ar:"بنفسجي",cat:"ألوان",example:"La flor es morada."},
+{id:55,es:"Rosa",ar:"وردي",cat:"ألوان",example:"Su vestido es rosa."},
+{id:56,es:"Marrón",ar:"بني",cat:"ألوان",example:"Sus ojos son marrones."},
+{id:57,es:"Dorado",ar:"ذهبي",cat:"ألوان",example:"El anillo es dorado."},
+{id:58,es:"Plateado",ar:"فضي",cat:"ألوان",example:"El reloj es plateado."},
+{id:59,es:"Claro",ar:"فاتح",cat:"ألوان",example:"Prefiero los colores claros."},
+{id:60,es:"Oscuro",ar:"غامق",cat:"ألوان",example:"Su cabello es oscuro."},
+
+{id:61,es:"Uno",ar:"واحد",cat:"أرقام",example:"Tengo uno solamente."},
+{id:62,es:"Dos",ar:"اثنان",cat:"أرقام",example:"Tengo dos hermanos."},
+{id:63,es:"Tres",ar:"ثلاثة",cat:"أرقام",example:"Compré tres manzanas."},
+{id:64,es:"Cuatro",ar:"أربعة",cat:"أرقام",example:"Son las cuatro de la tarde."},
+{id:65,es:"Cinco",ar:"خمسة",cat:"أرقام",example:"Tengo cinco dedos en la mano."},
+{id:66,es:"Seis",ar:"ستة",cat:"أرقام",example:"Llegan a las seis."},
+{id:67,es:"Siete",ar:"سبعة",cat:"أرقام",example:"Hay siete días en la semana."},
+{id:68,es:"Ocho",ar:"ثمانية",cat:"أرقام",example:"Trabajo ocho horas al día."},
+{id:69,es:"Nueve",ar:"تسعة",cat:"أرقام",example:"La tienda abre a las nueve."},
+{id:70,es:"Diez",ar:"عشرة",cat:"أرقام",example:"Cuento hasta diez."},
+{id:71,es:"Veinte",ar:"عشرون",cat:"أرقام",example:"Tengo veinte años."},
+{id:72,es:"Treinta",ar:"ثلاثون",cat:"أرقام",example:"Hay treinta estudiantes."},
+{id:73,es:"Cien",ar:"مئة",cat:"أرقام",example:"Cuesta cien euros."},
+{id:74,es:"Mil",ar:"ألف",cat:"أرقام",example:"Hay mil personas aquí."},
+{id:75,es:"Cero",ar:"صفر",cat:"أرقام",example:"La temperatura está en cero."},
+
+{id:76,es:"Hoy",ar:"اليوم",cat:"وقت",example:"Hoy es un buen día."},
+{id:77,es:"Mañana",ar:"غدا",cat:"وقت",example:"Mañana viajo a Madrid."},
+{id:78,es:"Ayer",ar:"أمس",cat:"وقت",example:"Ayer llovió mucho."},
+{id:79,es:"Semana",ar:"أسبوع",cat:"وقت",example:"Esta semana estudié mucho."},
+{id:80,es:"Mes",ar:"شهر",cat:"وقت",example:"El próximo mes viajaré."},
+{id:81,es:"Año",ar:"سنة",cat:"وقت",example:"Este año aprendí español."},
+{id:82,es:"Hora",ar:"ساعة",cat:"وقت",example:"Espera una hora, por favor."},
+{id:83,es:"Minuto",ar:"دقيقة",cat:"وقت",example:"Llego en un minuto."},
+{id:84,es:"Segundo",ar:"ثانية",cat:"وقت",example:"Espera un segundo."},
+{id:85,es:"Ahora",ar:"الآن",cat:"وقت",example:"Tengo que salir ahora."},
+{id:86,es:"Tarde",ar:"متأخر",cat:"وقت",example:"Llegamos tarde a la cita."},
+{id:87,es:"Temprano",ar:"مبكر",cat:"وقت",example:"Me levanto temprano."},
+{id:88,es:"Siempre",ar:"دائما",cat:"وقت",example:"Siempre desayuno pan."},
+{id:89,es:"Nunca",ar:"أبدا",cat:"وقت",example:"Nunca llego tarde."},
+{id:90,es:"Después",ar:"بعد ذلك",cat:"وقت",example:"Después iremos al cine."},
+
+{id:91,es:"Casa",ar:"بيت",cat:"أماكن",example:"Mi casa es pequeña."},
+{id:92,es:"Escuela",ar:"مدرسة",cat:"أماكن",example:"Voy a la escuela en autobús."},
+{id:93,es:"Trabajo",ar:"عمل",cat:"أماكن",example:"Mi trabajo está cerca."},
+{id:94,es:"Hospital",ar:"مستشفى",cat:"أماكن",example:"El hospital está abierto 24 horas."},
+{id:95,es:"Tienda",ar:"متجر",cat:"أماكن",example:"Compré ropa en la tienda."},
+{id:96,es:"Restaurante",ar:"مطعم",cat:"أماكن",example:"Cenamos en un restaurante."},
+{id:97,es:"Parque",ar:"حديقة",cat:"أماكن",example:"Los niños juegan en el parque."},
+{id:98,es:"Playa",ar:"شاطئ",cat:"أماكن",example:"Fuimos a la playa el sábado."},
+{id:99,es:"Ciudad",ar:"مدينة",cat:"أماكن",example:"Vivo en una ciudad grande."},
+{id:100,es:"País",ar:"بلد",cat:"أماكن",example:"España es un país bonito."},
+{id:101,es:"Calle",ar:"شارع",cat:"أماكن",example:"Mi casa está en esta calle."},
+{id:102,es:"Aeropuerto",ar:"مطار",cat:"أماكن",example:"Llegamos al aeropuerto a tiempo."},
+{id:103,es:"Estación",ar:"محطة",cat:"أماكن",example:"La estación de tren está cerca."},
+{id:104,es:"Mercado",ar:"سوق",cat:"أماكن",example:"Compro frutas en el mercado."},
+{id:105,es:"Universidad",ar:"جامعة",cat:"أماكن",example:"Estudio en la universidad."},
+
+{id:106,es:"Ser",ar:"يكون",cat:"أفعال",example:"Quiero ser médico."},
+{id:107,es:"Estar",ar:"يكون (حالة)",cat:"أفعال",example:"Estoy muy contento."},
+{id:108,es:"Tener",ar:"يملك",cat:"أفعال",example:"Tengo dos hermanas."},
+{id:109,es:"Hacer",ar:"يفعل",cat:"أفعال",example:"¿Qué haces ahora?"},
+{id:110,es:"Ir",ar:"يذهب",cat:"أفعال",example:"Voy a la escuela."},
+{id:111,es:"Comer",ar:"يأكل",cat:"أفعال",example:"Como arroz con pollo."},
+{id:112,es:"Beber",ar:"يشرب",cat:"أفعال",example:"Bebo agua fría."},
+{id:113,es:"Hablar",ar:"يتكلم",cat:"أفعال",example:"Hablo un poco de español."},
+{id:114,es:"Vivir",ar:"يعيش",cat:"أفعال",example:"Vivo en Riad."},
+{id:115,es:"Trabajar",ar:"يعمل",cat:"أفعال",example:"Trabajo en una oficina."},
+{id:116,es:"Estudiar",ar:"يدرس",cat:"أفعال",example:"Estudio español cada día."},
+{id:117,es:"Dormir",ar:"ينام",cat:"أفعال",example:"Duermo ocho horas."},
+{id:118,es:"Querer",ar:"يريد",cat:"أفعال",example:"Quiero aprender más."},
+{id:119,es:"Poder",ar:"يستطيع",cat:"أفعال",example:"Puedo ayudarte."},
+{id:120,es:"Ver",ar:"يرى",cat:"أفعال",example:"Veo la televisión."},
+
+{id:121,es:"Grande",ar:"كبير",cat:"صفات",example:"Es una casa grande."},
+{id:122,es:"Pequeño",ar:"صغير",cat:"صفات",example:"Tengo un perro pequeño."},
+{id:123,es:"Bueno",ar:"جيد",cat:"صفات",example:"Es un buen amigo."},
+{id:124,es:"Malo",ar:"سيء",cat:"صفات",example:"Hace mal tiempo hoy."},
+{id:125,es:"Feliz",ar:"سعيد",cat:"صفات",example:"Estoy muy feliz hoy."},
+{id:126,es:"Triste",ar:"حزين",cat:"صفات",example:"Está triste por la noticia."},
+{id:127,es:"Rápido",ar:"سريع",cat:"صفات",example:"El coche es muy rápido."},
+{id:128,es:"Lento",ar:"بطيء",cat:"صفات",example:"El autobús es lento."},
+{id:129,es:"Nuevo",ar:"جديد",cat:"صفات",example:"Compré un teléfono nuevo."},
+{id:130,es:"Viejo",ar:"قديم",cat:"صفات",example:"Vive en una casa vieja."},
+{id:131,es:"Bonito",ar:"جميل",cat:"صفات",example:"Qué vestido tan bonito."},
+{id:132,es:"Fácil",ar:"سهل",cat:"صفات",example:"El examen fue fácil."},
+{id:133,es:"Difícil",ar:"صعب",cat:"صفات",example:"El español no es difícil."},
+{id:134,es:"Caliente",ar:"حار",cat:"صفات",example:"El café está caliente."},
+{id:135,es:"Frío",ar:"بارد",cat:"صفات",example:"Hace mucho frío hoy."},
+
+{id:136,es:"Viaje",ar:"سفر / رحلة",cat:"سفر",example:"Nuestro viaje fue increíble."},
+{id:137,es:"Maleta",ar:"حقيبة سفر",cat:"سفر",example:"Preparé mi maleta anoche."},
+{id:138,es:"Pasaporte",ar:"جواز سفر",cat:"سفر",example:"No olvides tu pasaporte."},
+{id:139,es:"Billete",ar:"تذكرة",cat:"سفر",example:"Compré el billete de avión."},
+{id:140,es:"Vuelo",ar:"رحلة طيران",cat:"سفر",example:"El vuelo sale a las seis."},
+{id:141,es:"Hotel",ar:"فندق",cat:"سفر",example:"Reservé un hotel en Madrid."},
+{id:142,es:"Reserva",ar:"حجز",cat:"سفر",example:"Hice la reserva ayer."},
+{id:143,es:"Turista",ar:"سائح",cat:"سفر",example:"Hay muchos turistas aquí."},
+{id:144,es:"Mapa",ar:"خريطة",cat:"سفر",example:"Necesito un mapa de la ciudad."},
+{id:145,es:"Frontera",ar:"حدود",cat:"سفر",example:"Cruzamos la frontera en coche."},
+{id:146,es:"Equipaje",ar:"أمتعة",cat:"سفر",example:"Mi equipaje pesa mucho."},
+{id:147,es:"Destino",ar:"وجهة",cat:"سفر",example:"Nuestro destino es Barcelona."},
+{id:148,es:"Guía",ar:"مرشد",cat:"سفر",example:"El guía habla tres idiomas."},
+{id:149,es:"Excursión",ar:"جولة / نزهة",cat:"سفر",example:"Hicimos una excursión al campo."},
+{id:150,es:"Aduana",ar:"جمارك",cat:"سفر",example:"Pasamos por la aduana rápido."}
+];
+
+const SENTENCES = [
+{id:1,es:"Me llamo Ahmed.",ar:"اسمي أحمد.",grammar:"التعريف"},
+{id:2,es:"Soy de Egipto.",ar:"أنا من مصر.",grammar:"التعريف"},
+{id:3,es:"Tengo veinte años.",ar:"عمري عشرون سنة.",grammar:"التعريف"},
+{id:4,es:"Soy estudiante.",ar:"أنا طالب.",grammar:"التعريف"},
+{id:5,es:"Ella es mi hermana.",ar:"هي أختي.",grammar:"التعريف"},
+{id:6,es:"Nosotros somos amigos.",ar:"نحن أصدقاء.",grammar:"التعريف"},
+{id:7,es:"¿Cómo te llamas?",ar:"ما اسمك؟",grammar:"التعريف"},
+{id:8,es:"Mucho gusto en conocerte.",ar:"سررت بمعرفتك.",grammar:"التعريف"},
+{id:9,es:"Vivo en Riad.",ar:"أعيش في الرياض.",grammar:"التعريف"},
+{id:10,es:"Mi familia es grande.",ar:"عائلتي كبيرة.",grammar:"التعريف"},
+
+{id:11,es:"Como pan cada mañana.",ar:"آكل الخبز كل صباح.",grammar:"المضارع"},
+{id:12,es:"Trabajo en una oficina.",ar:"أعمل في مكتب.",grammar:"المضارع"},
+{id:13,es:"Ella estudia español.",ar:"هي تدرس الإسبانية.",grammar:"المضارع"},
+{id:14,es:"Nosotros vivimos en la ciudad.",ar:"نحن نعيش في المدينة.",grammar:"المضارع"},
+{id:15,es:"Él habla tres idiomas.",ar:"هو يتكلم ثلاث لغات.",grammar:"المضارع"},
+{id:16,es:"Bebo café por la mañana.",ar:"أشرب القهوة في الصباح.",grammar:"المضارع"},
+{id:17,es:"Vamos al parque los domingos.",ar:"نذهب إلى الحديقة أيام الأحد.",grammar:"المضارع"},
+{id:18,es:"Tú lees un libro interesante.",ar:"أنت تقرأ كتابا ممتعا.",grammar:"المضارع"},
+{id:19,es:"Ellos juegan fútbol.",ar:"هم يلعبون كرة القدم.",grammar:"المضارع"},
+{id:20,es:"Escribo una carta a mi amigo.",ar:"أكتب رسالة لصديقي.",grammar:"المضارع"},
+
+{id:21,es:"Ayer fui al mercado.",ar:"أمس ذهبت إلى السوق.",grammar:"الماضي"},
+{id:22,es:"Comí pescado en el restaurante.",ar:"أكلت السمك في المطعم.",grammar:"الماضي"},
+{id:23,es:"Ella viajó a España el año pasado.",ar:"سافرت إلى إسبانيا العام الماضي.",grammar:"الماضي"},
+{id:24,es:"Estudiamos toda la noche.",ar:"درسنا طوال الليل.",grammar:"الماضي"},
+{id:25,es:"Él trabajó mucho ayer.",ar:"هو عمل كثيرا أمس.",grammar:"الماضي"},
+{id:26,es:"Visité a mi abuela el fin de semana.",ar:"زرت جدتي في نهاية الأسبوع.",grammar:"الماضي"},
+{id:27,es:"Compré una maleta nueva.",ar:"اشتريت حقيبة سفر جديدة.",grammar:"الماضي"},
+{id:28,es:"Vimos una película anoche.",ar:"شاهدنا فيلما الليلة الماضية.",grammar:"الماضي"},
+{id:29,es:"Llegamos tarde al aeropuerto.",ar:"وصلنا متأخرين إلى المطار.",grammar:"الماضي"},
+{id:30,es:"Hablé con mi hermano por teléfono.",ar:"تحدثت مع أخي عبر الهاتف.",grammar:"الماضي"},
+
+{id:31,es:"Mañana viajaré a Madrid.",ar:"غدا سأسافر إلى مدريد.",grammar:"المستقبل"},
+{id:32,es:"Voy a estudiar español.",ar:"سأدرس الإسبانية.",grammar:"المستقبل"},
+{id:33,es:"Ella comprará un billete de avión.",ar:"ستشتري تذكرة طيران.",grammar:"المستقبل"},
+{id:34,es:"Vamos a visitar el museo.",ar:"سنزور المتحف.",grammar:"المستقبل"},
+{id:35,es:"El próximo año viviré en otra ciudad.",ar:"السنة القادمة سأعيش في مدينة أخرى.",grammar:"المستقبل"},
+{id:36,es:"Ellos harán un viaje largo.",ar:"سيقومون برحلة طويلة.",grammar:"المستقبل"},
+{id:37,es:"Voy a comer en el restaurante nuevo.",ar:"سآكل في المطعم الجديد.",grammar:"المستقبل"},
+{id:38,es:"Vas a aprender mucho.",ar:"ستتعلم الكثير.",grammar:"المستقبل"},
+{id:39,es:"Nos vamos a encontrar mañana.",ar:"سنلتقي غدا.",grammar:"المستقبل"},
+{id:40,es:"Va a llover esta tarde.",ar:"ستمطر بعد ظهر اليوم.",grammar:"المستقبل"},
+
+{id:41,es:"¿Dónde está el hotel?",ar:"أين يقع الفندق؟",grammar:"الأسئلة"},
+{id:42,es:"¿Qué hora es?",ar:"كم الساعة؟",grammar:"الأسئلة"},
+{id:43,es:"¿Cuánto cuesta esto?",ar:"كم ثمن هذا؟",grammar:"الأسئلة"},
+{id:44,es:"¿Cómo estás hoy?",ar:"كيف حالك اليوم؟",grammar:"الأسئلة"},
+{id:45,es:"¿Por qué llegas tarde?",ar:"لماذا تأتي متأخرا؟",grammar:"الأسئلة"},
+{id:46,es:"¿Quién es tu profesor?",ar:"من هو أستاذك؟",grammar:"الأسئلة"},
+{id:47,es:"¿Cuándo empieza la clase?",ar:"متى تبدأ الحصة؟",grammar:"الأسئلة"},
+{id:48,es:"¿Cuál es tu comida favorita?",ar:"ما هو طعامك المفضل؟",grammar:"الأسئلة"},
+{id:49,es:"¿Tienes hermanos?",ar:"هل لديك إخوة؟",grammar:"الأسئلة"},
+{id:50,es:"¿Puedes ayudarme, por favor?",ar:"هل يمكنك مساعدتي من فضلك؟",grammar:"الأسئلة"},
+
+{id:51,es:"No tengo tiempo ahora.",ar:"ليس لدي وقت الآن.",grammar:"النفي"},
+{id:52,es:"Ella no vive aquí.",ar:"هي لا تعيش هنا.",grammar:"النفي"},
+{id:53,es:"No me gusta el café.",ar:"لا يعجبني القهوة.",grammar:"النفي"},
+{id:54,es:"No hablamos francés.",ar:"نحن لا نتكلم الفرنسية.",grammar:"النفي"},
+{id:55,es:"No es difícil aprender español.",ar:"ليس صعبا تعلم الإسبانية.",grammar:"النفي"},
+{id:56,es:"Nunca como carne.",ar:"لا آكل اللحم أبدا.",grammar:"النفي"},
+{id:57,es:"No hay nadie en casa.",ar:"لا يوجد أحد في البيت.",grammar:"النفي"},
+{id:58,es:"No quiero salir hoy.",ar:"لا أريد الخروج اليوم.",grammar:"النفي"},
+{id:59,es:"Ella no sabe la respuesta.",ar:"هي لا تعرف الإجابة.",grammar:"النفي"},
+{id:60,es:"No tenemos dinero suficiente.",ar:"ليس لدينا مال كاف.",grammar:"النفي"},
+
+{id:61,es:"¡Abre la puerta, por favor!",ar:"افتح الباب من فضلك!",grammar:"الأوامر"},
+{id:62,es:"¡Escucha con atención!",ar:"استمع بانتباه!",grammar:"الأوامر"},
+{id:63,es:"¡Ven aquí ahora mismo!",ar:"تعال هنا الآن!",grammar:"الأوامر"},
+{id:64,es:"¡Habla más despacio!",ar:"تكلم ببطء أكثر!",grammar:"الأوامر"},
+{id:65,es:"¡Cierra la ventana!",ar:"أغلق النافذة!",grammar:"الأوامر"},
+{id:66,es:"¡Espera un momento!",ar:"انتظر لحظة!",grammar:"الأوامر"},
+{id:67,es:"¡No te preocupes!",ar:"لا تقلق!",grammar:"الأوامر"},
+{id:68,es:"¡Sigue recto y gira a la derecha!",ar:"استمر مباشرة ثم انعطف يمينا!",grammar:"الأوامر"},
+{id:69,es:"¡Ten cuidado!",ar:"انتبه!",grammar:"الأوامر"},
+{id:70,es:"¡Repite la palabra, por favor!",ar:"كرر الكلمة من فضلك!",grammar:"الأوامر"},
+
+{id:71,es:"Esta ciudad es muy bonita.",ar:"هذه المدينة جميلة جدا.",grammar:"الصفات"},
+{id:72,es:"Mi hermano es muy alto.",ar:"أخي طويل جدا.",grammar:"الصفات"},
+{id:73,es:"El examen fue difícil.",ar:"كان الامتحان صعبا.",grammar:"الصفات"},
+{id:74,es:"La comida está deliciosa.",ar:"الطعام لذيذ.",grammar:"الصفات"},
+{id:75,es:"Este libro es interesante.",ar:"هذا الكتاب ممتع.",grammar:"الصفات"},
+{id:76,es:"Hoy hace mucho calor.",ar:"الجو حار جدا اليوم.",grammar:"الصفات"},
+{id:77,es:"Ella es muy inteligente.",ar:"هي ذكية جدا.",grammar:"الصفات"},
+{id:78,es:"El coche es rápido.",ar:"السيارة سريعة.",grammar:"الصفات"},
+{id:79,es:"La casa es pequeña pero cómoda.",ar:"البيت صغير لكنه مريح.",grammar:"الصفات"},
+{id:80,es:"Los precios son muy altos.",ar:"الأسعار مرتفعة جدا.",grammar:"الصفات"},
+
+{id:81,es:"El libro está sobre la mesa.",ar:"الكتاب فوق الطاولة.",grammar:"حروف الجر"},
+{id:82,es:"Voy a la escuela en autobús.",ar:"أذهب إلى المدرسة بالحافلة.",grammar:"حروف الجر"},
+{id:83,es:"Vivo cerca del mercado.",ar:"أعيش قرب السوق.",grammar:"حروف الجر"},
+{id:84,es:"El regalo es para ti.",ar:"الهدية لك.",grammar:"حروف الجر"},
+{id:85,es:"Estudio con mis amigos.",ar:"أدرس مع أصدقائي.",grammar:"حروف الجر"},
+{id:86,es:"El gato está debajo de la silla.",ar:"القط تحت الكرسي.",grammar:"حروف الجر"},
+{id:87,es:"Vengo de Marruecos.",ar:"أنا قادم من المغرب.",grammar:"حروف الجر"},
+{id:88,es:"Trabajo desde las ocho hasta las cuatro.",ar:"أعمل من الثامنة حتى الرابعة.",grammar:"حروف الجر"},
+{id:89,es:"El avión vuela sobre el mar.",ar:"تحلق الطائرة فوق البحر.",grammar:"حروف الجر"},
+{id:90,es:"Camino entre los árboles.",ar:"أمشي بين الأشجار.",grammar:"حروف الجر"},
+
+{id:91,es:"Los niños juegan en el parque.",ar:"الأطفال يلعبون في الحديقة.",grammar:"الجمع"},
+{id:92,es:"Las casas de esta calle son grandes.",ar:"بيوت هذا الشارع كبيرة.",grammar:"الجمع"},
+{id:93,es:"Mis amigos viven en España.",ar:"أصدقائي يعيشون في إسبانيا.",grammar:"الجمع"},
+{id:94,es:"Compramos frutas y verduras.",ar:"اشترينا فواكه وخضار.",grammar:"الجمع"},
+{id:95,es:"Los estudiantes estudian mucho.",ar:"الطلاب يدرسون كثيرا.",grammar:"الجمع"},
+{id:96,es:"Las ventanas están abiertas.",ar:"النوافذ مفتوحة.",grammar:"الجمع"},
+{id:97,es:"Tenemos dos coches.",ar:"لدينا سيارتان.",grammar:"الجمع"},
+{id:98,es:"Las ciudades españolas son hermosas.",ar:"المدن الإسبانية جميلة.",grammar:"الجمع"},
+{id:99,es:"Los libros están en la mesa.",ar:"الكتب على الطاولة.",grammar:"الجمع"},
+{id:100,es:"Ellas son profesoras.",ar:"هن معلمات.",grammar:"الجمع"}
+];
+
+const STORIES = [
+{id:1,title_es:"Un día en el trabajo",title_ar:"يوم في العمل",
+story_es:"Ayer tuve un día muy ocupado en el trabajo. Me levanté a las siete de la mañana y desayuné pan con café. Llegué a la oficina a las ocho y media. Tuve una reunión importante con mi jefe sobre un proyecto nuevo. Trabajé mucho durante todo el día y no tuve tiempo para almorzar tranquilamente. Por la tarde, hablé por teléfono con un cliente de Madrid. Cuando terminé mi trabajo, estaba muy cansado pero feliz porque completé todas mis tareas. Volví a casa a las seis y cené con mi familia. Después de cenar, vi un poco de televisión y me dormí temprano.",
+story_ar:"امس كان عندي يوم مشغول جدا في العمل. استيقظت الساعة السابعة صباحا وتناولت الفطور خبزا مع قهوة. وصلت إلى المكتب الساعة الثامنة والنصف. كان عندي اجتماع مهم مع مديري حول مشروع جديد. عملت كثيرا طوال اليوم ولم يكن لدي وقت لتناول الغداء بهدوء. بعد الظهر، تحدثت عبر الهاتف مع عميل من مدريد. عندما أنهيت عملي، كنت متعبا جدا لكن سعيدا لأنني أنجزت كل مهامي. عدت إلى البيت الساعة السادسة وتناولت العشاء مع عائلتي. بعد العشاء، شاهدت قليلا من التلفاز ونمت مبكرا."},
+{id:2,title_es:"Mi familia",title_ar:"عائلتي",
+story_es:"Mi familia es muy importante para mí. Somos cinco personas: mi padre, mi madre, mi hermano, mi hermana y yo. Mi padre trabaja en un hospital como médico y mi madre es profesora en una escuela primaria. Mi hermano mayor estudia en la universidad y quiere ser ingeniero. Mi hermana pequeña todavía va a la escuela y le encanta dibujar. Los fines de semana, siempre comemos juntos en casa de mis abuelos. Mi abuela cocina platos deliciosos y mi abuelo cuenta historias interesantes sobre su juventud. Toda mi familia se reúne también en las fiestas importantes. Quiero mucho a mi familia y estoy muy agradecido por tenerlos.",
+story_ar:"عائلتي مهمة جدا بالنسبة لي. نحن خمسة أشخاص: أبي وأمي وأخي وأختي وأنا. يعمل أبي في مستشفى كطبيب وأمي معلمة في مدرسة ابتدائية. أخي الأكبر يدرس في الجامعة ويريد أن يصبح مهندسا. أختي الصغيرة ما زالت تذهب إلى المدرسة وتحب الرسم كثيرا. في عطلات نهاية الأسبوع، نأكل دائما معا في بيت جدي وجدتي. جدتي تطبخ أطباقا لذيذة وجدي يحكي قصصا ممتعة عن شبابه. تجتمع عائلتي كلها أيضا في المناسبات المهمة. أحب عائلتي كثيرا وأنا ممتن جدا لوجودهم."},
+{id:3,title_es:"Un viaje a España",title_ar:"رحلة إلى إسبانيا",
+story_es:"El verano pasado hice un viaje inolvidable a España. Volé desde mi país hasta Madrid y me quedé allí una semana. Visité muchos lugares famosos como el Palacio Real y el Museo del Prado. La comida española me encantó, especialmente la paella y el jamón. Después, viajé en tren a Barcelona para ver la Sagrada Familia, una iglesia impresionante diseñada por Gaudí. Caminé por las calles antiguas y practiqué mi español con la gente local. Todos fueron muy amables conmigo. También fui a la playa y nadé en el mar Mediterráneo. Este viaje me ayudó mucho a mejorar mi español y conocer una cultura nueva.",
+story_ar:"في الصيف الماضي قمت برحلة لا تُنسى إلى إسبانيا. طرت من بلدي إلى مدريد ومكثت هناك أسبوعا. زرت أماكن مشهورة كثيرة مثل القصر الملكي ومتحف برادو. أعجبني الطعام الإسباني كثيرا، خصوصا الباييا ولحم الخنزير المقدد. بعد ذلك، سافرت بالقطار إلى برشلونة لرؤية ساغرادا فاميليا، وهي كنيسة رائعة صممها المعماري غاودي. تمشيت في الشوارع القديمة ومارست لغتي الإسبانية مع السكان المحليين. كان الجميع لطفاء جدا معي. ذهبت أيضا إلى الشاطئ وسبحت في البحر الأبيض المتوسط. ساعدتني هذه الرحلة كثيرا على تحسين إسبانيتي والتعرف على ثقافة جديدة."},
+{id:4,title_es:"En el restaurante",title_ar:"في المطعم",
+story_es:"El sábado pasado fui a un restaurante nuevo con mis amigos. El restaurante estaba en el centro de la ciudad y tenía una decoración muy bonita. Cuando llegamos, el camarero nos dio el menú y nos recomendó los platos especiales del día. Yo pedí pollo con arroz y una ensalada fresca. Mi amigo pidió pescado con verduras y mi amiga prefirió una sopa caliente. Mientras esperábamos la comida, hablamos y reímos mucho. La comida llegó rápido y estaba muy deliciosa. De postre, compartimos un pastel de chocolate. Al final, pagamos la cuenta entre todos y salimos muy satisfechos. Fue una noche perfecta con buenos amigos.",
+story_ar:"يوم السبت الماضي ذهبت إلى مطعم جديد مع أصدقائي. كان المطعم في وسط المدينة وله ديكور جميل جدا. عندما وصلنا، أعطانا النادل قائمة الطعام ونصحنا بالأطباق الخاصة لليوم. طلبت أنا دجاجا مع أرز وسلطة طازجة. طلب صديقي سمكا مع خضار وفضلت صديقتي حساء ساخنا. بينما كنا ننتظر الطعام، تحدثنا وضحكنا كثيرا. وصل الطعام بسرعة وكان لذيذا جدا. للحلوى، شاركنا كعكة شوكولاتة. في النهاية، دفعنا الفاتورة معا وخرجنا راضين جدا. كانت ليلة رائعة مع أصدقاء طيبين."},
+{id:5,title_es:"Mi ciudad",title_ar:"مدينتي",
+story_es:"Vivo en una ciudad grande y moderna. Mi ciudad tiene muchos parques hermosos donde la gente pasea y hace deporte los fines de semana. En el centro hay muchas tiendas, restaurantes y edificios altos. También hay un mercado tradicional donde puedes comprar frutas, verduras y especias frescas. El transporte público es muy bueno; puedo tomar el autobús o el metro para ir a cualquier lugar. Mi lugar favorito es un pequeño café cerca de mi casa donde me gusta leer y tomar té por las tardes. Aunque mi ciudad es grande, la gente es amable y siempre me siento como en casa. Estoy muy orgulloso de mi ciudad.",
+story_ar:"أعيش في مدينة كبيرة وحديثة. تحتوي مدينتي على حدائق جميلة كثيرة حيث يتنزه الناس ويمارسون الرياضة في عطلات نهاية الأسبوع. في وسط المدينة توجد متاجر ومطاعم ومبان عالية كثيرة. يوجد أيضا سوق تقليدي يمكنك فيه شراء الفواكه والخضار والتوابل الطازجة. وسائل النقل العام جيدة جدا؛ يمكنني ركوب الحافلة أو المترو للذهاب إلى أي مكان. مكاني المفضل هو مقهى صغير قرب بيتي حيث أحب القراءة وشرب الشاي في المساء. رغم أن مدينتي كبيرة، فإن الناس لطفاء وأشعر دائما وكأنني في بيتي. أنا فخور جدا بمدينتي."},
+{id:6,title_es:"Un fin de semana en la playa",title_ar:"نهاية أسبوع على الشاطئ",
+story_es:"El fin de semana pasado fui a la playa con mi familia. Salimos de casa muy temprano para evitar el tráfico. El viaje duró dos horas, pero valió la pena porque el paisaje era hermoso. Cuando llegamos, pusimos una sombrilla y unas toallas en la arena. Los niños construyeron castillos de arena mientras los adultos tomaban el sol. Después, todos nadamos en el mar; el agua estaba fresca y limpia. Almorzamos en un restaurante junto a la playa donde comimos pescado fresco. Por la tarde, jugamos al voleibol y caminamos por la orilla recogiendo conchas. Regresamos a casa cansados pero muy felices después de un día maravilloso.",
+story_ar:"في عطلة نهاية الأسبوع الماضية ذهبت إلى الشاطئ مع عائلتي. خرجنا من البيت مبكرا جدا لتجنب الازدحام. استغرقت الرحلة ساعتين، لكنها كانت تستحق ذلك لأن المنظر كان جميلا. عندما وصلنا، وضعنا مظلة ومناشف على الرمال. بنى الأطفال قلاعا رملية بينما استحم الكبار بالشمس. بعد ذلك، سبحنا جميعا في البحر؛ كان الماء منعشا ونظيفا. تناولنا الغداء في مطعم بجانب الشاطئ حيث أكلنا سمكا طازجا. بعد الظهر، لعبنا الكرة الطائرة ومشينا على الشاطئ نجمع الأصداف. عدنا إلى البيت متعبين لكن سعداء جدا بعد يوم رائع."}
+];
+
+/* =========================================================
+   STATE
+========================================================= */
+const DEFAULT_STATE = {
+  xp:0, favorites:[], learned:[], quizHistory:[],
+  streak:0, lastVisit:null, theme:"light"
+};
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem("espanol_app_state");
+    if(!raw) return structuredClone(DEFAULT_STATE);
+    return Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(raw));
+  }catch(e){ return structuredClone(DEFAULT_STATE); }
+}
+function saveState(){
+  try{ localStorage.setItem("espanol_app_state", JSON.stringify(state)); }catch(e){}
+}
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function updateStreak(){
+  const today = todayStr();
+  if(state.lastVisit === today) return;
+  const y = new Date(); y.setDate(y.getDate()-1);
+  const yesterday = y.toISOString().slice(0,10);
+  if(state.lastVisit === yesterday){ state.streak += 1; }
+  else if(state.lastVisit === null){ state.streak = 1; }
+  else { state.streak = 1; }
+  state.lastVisit = today;
+  saveState();
+}
+updateStreak();
+
+/* daily pick (stable per day) */
+function dayIndex(mod){
+  const d = new Date();
+  const seed = Number(`${d.getFullYear()}${d.getMonth()+1}${d.getDate()}`);
+  return seed % mod;
+}
+
+/* =========================================================
+   SPEECH
+========================================================= */
+let voicesCache = [];
+function loadVoices(){ voicesCache = speechSynthesis.getVoices(); }
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function pickSpanishVoice(){
+  return voicesCache.find(v=>v.lang && v.lang.toLowerCase().startsWith('es-es'))
+      || voicesCache.find(v=>v.lang && v.lang.toLowerCase().startsWith('es'))
+      || null;
+}
+function speak(text, onEnd, btnEl){
+  if(!('speechSynthesis' in window)){
+    alert('عذرا، متصفحك لا يدعم خاصية النطق الصوتي 🔇');
+    return;
+  }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-ES';
+  const v = pickSpanishVoice();
+  if(v) u.voice = v;
+  u.rate = 0.95;
+  if(btnEl) btnEl.classList.add('playing');
+  u.onend = ()=>{ if(btnEl) btnEl.classList.remove('playing'); if(onEnd) onEnd(); };
+  u.onerror = ()=>{ if(btnEl) btnEl.classList.remove('playing'); if(onEnd) onEnd(); };
+  speechSynthesis.speak(u);
+}
+function stopSpeak(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+
+/* =========================================================
+   ROUTING
+========================================================= */
+const app = document.getElementById('app');
+const pages = { home:renderHome, dictionary:renderDictionary, sentences:renderSentences, stories:renderStories, quiz:renderQuizSetup, points:renderPoints };
+
+function go(pageName){
+  location.hash = pageName;
+}
+function currentPage(){
+  const h = (location.hash || '#home').replace('#','');
+  return pages[h] ? h : 'home';
+}
+function renderRoute(){
+  stopSpeak();
+  const p = currentPage();
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.page===p));
+  document.getElementById('streakTop').textContent = state.streak;
+  app.innerHTML = '<div class="page" id="pageWrap"></div>';
+  pages[p](document.getElementById('pageWrap'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+window.addEventListener('hashchange', renderRoute);
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('.tab-btn');
+  if(b) go(b.dataset.page);
+});
+
+/* =========================================================
+   HOME
+========================================================= */
+function renderHome(root){
+  const w = WORDS[dayIndex(WORDS.length)];
+  const s = SENTENCES[dayIndex(SENTENCES.length)];
+  root.innerHTML = `
+    <div class="hero">
+      <h1>مرحبا بك في إسبانيتي 🇪🇸</h1>
+      <p>تعلّم الإسبانية خطوة بخطوة... كلمة، جملة، وقصة كل يوم</p>
+      <div class="stats-row">
+        <div class="stat-chip"><b>${state.xp}</b><span>نقطة خبرة</span></div>
+        <div class="stat-chip"><b>${state.streak} 🔥</b><span>يوم متتالي</span></div>
+        <div class="stat-chip"><b>${state.learned.length}</b><span>كلمة محفوظة</span></div>
+        <div class="stat-chip"><b>${state.favorites.length}</b><span>مفضلة</span></div>
+      </div>
+    </div>
+    <div class="grid cols-2">
+      <div class="glass-card of-day">
+        <span class="tagline">كلمة اليوم</span>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="flex:1;">
+            <h2>${w.es}</h2>
+            <div class="ar">${w.ar}</div>
+            <div class="ex">${w.example}</div>
+          </div>
+          <button class="spk" data-say="${encodeURIComponent(w.es)}">🔊</button>
+        </div>
+      </div>
+      <div class="glass-card of-day">
+        <span class="tagline" style="color:var(--green); background:rgba(40,167,69,.12);">جملة اليوم</span>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="flex:1;">
+            <h2 style="font-size:1.25rem;">${s.es}</h2>
+            <div class="ar">${s.ar}</div>
+          </div>
+          <button class="spk" data-say="${encodeURIComponent(s.es)}">🔊</button>
+        </div>
+      </div>
+    </div>
+    <div class="glass-card" style="margin-top:16px; text-align:center;">
+      <h2 style="font-size:1.3rem; margin-bottom:8px;">🎯 جاهز للتحدي؟</h2>
+      <p style="color:var(--text-soft); margin-bottom:16px;">اختبر معلوماتك في القاموس والجمل واربح نقاط خبرة</p>
+      <div class="cta-row" style="justify-content:center;">
+        <button class="btn gold" onclick="go('quiz')">🧠 ابدأ تحدي اليوم</button>
+        <button class="btn primary" onclick="go('dictionary')">📖 تصفّح القاموس</button>
+        <button class="btn green" onclick="go('stories')">📚 اقرأ قصة</button>
+      </div>
+    </div>
+  `;
+  bindSpeakButtons(root);
+}
+function bindSpeakButtons(root){
+  root.querySelectorAll('[data-say]').forEach(btn=>{
+    btn.addEventListener('click', ()=> speak(decodeURIComponent(btn.dataset.say), null, btn));
+  });
+}
+
+/* =========================================================
+   DICTIONARY
+========================================================= */
+let dictState = { q:'', cat:'الكل', sort:'default' };
+function renderDictionary(root){
+  const cats = ['الكل', ...new Set(WORDS.map(w=>w.cat))];
+  root.innerHTML = `
+    <div class="glass-card">
+      <div class="search-bar">
+        <input type="text" id="dictSearch" placeholder="🔍 ابحث عن كلمة بالإسبانية أو العربية..." value="${dictState.q}">
+        <select id="dictSort">
+          <option value="default" ${dictState.sort==='default'?'selected':''}>الترتيب الافتراضي</option>
+          <option value="az" ${dictState.sort==='az'?'selected':''}>أبجدي (A-Z)</option>
+          <option value="fav" ${dictState.sort==='fav'?'selected':''}>المفضلة أولا</option>
+        </select>
+      </div>
+      <div class="cat-pills" id="catPills">
+        ${cats.map(c=>`<button class="pill ${dictState.cat===c?'active':''}" data-cat="${c}">${c}</button>`).join('')}
+      </div>
+      <div id="wordList" class="grid"></div>
+    </div>
+  `;
+  root.querySelector('#dictSearch').addEventListener('input', e=>{ dictState.q = e.target.value; renderWordList(); });
+  root.querySelector('#dictSort').addEventListener('change', e=>{ dictState.sort = e.target.value; renderWordList(); });
+  root.querySelectorAll('[data-cat]').forEach(p=>p.addEventListener('click', ()=>{ dictState.cat = p.dataset.cat; renderDictionary(root); }));
+  renderWordList();
+}
+function renderWordList(){
+  const list = document.getElementById('wordList');
+  if(!list) return;
+  let items = WORDS.filter(w=>{
+    const okCat = dictState.cat==='الكل' || w.cat===dictState.cat;
+    const q = dictState.q.trim().toLowerCase();
+    const okQ = !q || w.es.toLowerCase().includes(q) || w.ar.includes(dictState.q.trim());
+    return okCat && okQ;
+  });
+  if(dictState.sort==='az') items = [...items].sort((a,b)=>a.es.localeCompare(b.es));
+  if(dictState.sort==='fav') items = [...items].sort((a,b)=>(state.favorites.includes(b.id)?1:0)-(state.favorites.includes(a.id)?1:0));
+
+  if(items.length===0){
+    list.innerHTML = `<div class="empty">😕 لا توجد نتائج مطابقة لبحثك</div>`;
+    return;
+  }
+  list.innerHTML = items.map(w=>`
+    <div class="word-card">
+      <button class="spk" data-say="${encodeURIComponent(w.es)}">🔊</button>
+      <div class="word-main">
+        <div class="es">${w.es}</div>
+        <div class="ar">${w.ar}</div>
+        <span class="cat-tag">${w.cat}</span>
+      </div>
+      <button class="fav-btn ${state.favorites.includes(w.id)?'active':''}" data-fav="${w.id}">★</button>
+    </div>
+  `).join('');
+  bindSpeakButtons(list);
+  list.querySelectorAll('[data-fav]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = Number(btn.dataset.fav);
+      const idx = state.favorites.indexOf(id);
+      if(idx>-1){ state.favorites.splice(idx,1); }
+      else{ state.favorites.push(id); if(!state.learned.includes(id)){ state.learned.push(id); state.xp += 2; } }
+      saveState();
+      renderWordList();
+      document.getElementById('streakTop').textContent = state.streak;
+    });
+  });
+}
+
+/* =========================================================
+   SENTENCES
+========================================================= */
+let sentState = { tab:'الكل' };
+function renderSentences(root){
+  const tabs = ['الكل', ...new Set(SENTENCES.map(s=>s.grammar))];
+  root.innerHTML = `
+    <div class="glass-card">
+      <div class="cat-pills">
+        ${tabs.map(t=>`<button class="pill ${sentState.tab===t?'active':''}" data-tab="${t}">${t}</button>`).join('')}
+      </div>
+      <div id="sentList"></div>
+    </div>
+  `;
+  root.querySelectorAll('[data-tab]').forEach(p=>p.addEventListener('click', ()=>{ sentState.tab = p.dataset.tab; renderSentences(root); }));
+  const list = root.querySelector('#sentList');
+  const items = SENTENCES.filter(s=> sentState.tab==='الكل' || s.grammar===sentState.tab);
+  list.innerHTML = items.map(s=>`
+    <div class="sent-card">
+      <button class="spk" data-say="${encodeURIComponent(s.es)}">🔊</button>
+      <div class="sent-main">
+        <span class="grammar-tag">${s.grammar}</span>
+        <div class="es">${s.es}</div>
+        <div class="ar">${s.ar}</div>
+      </div>
+    </div>
+  `).join('');
+  bindSpeakButtons(list);
+}
+
+/* =========================================================
+   STORIES
+========================================================= */
+function renderStories(root){
+  root.innerHTML = STORIES.map(st=>`
+    <div class="glass-card story-card">
+      <h3>${st.title_es}</h3>
+      <h4>${st.title_ar}</h4>
+      <div class="story-text es">${st.story_es}</div>
+      <div class="story-text ar">${st.story_ar}</div>
+      <div class="story-actions">
+        <button class="btn primary sm" data-story="${st.id}">▶ استمع للقصة كاملة</button>
+        <button class="btn gold sm" data-lock="${st.id}">🔒 وضع الاستماع فقط</button>
+      </div>
+    </div>
+  `).join('');
+  root.querySelectorAll('[data-story]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const st = STORIES.find(x=>x.id===Number(btn.dataset.story));
+      btn.textContent = '⏸ جارٍ التشغيل...';
+      speak(st.story_es, ()=>{ btn.textContent = '▶ استمع للقصة كاملة'; });
+    });
+  });
+  root.querySelectorAll('[data-lock]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const st = STORIES.find(x=>x.id===Number(btn.dataset.lock));
+      openLockMode(st);
+    });
+  });
+}
+function openLockMode(story){
+  const lock = document.getElementById('lockMode');
+  document.getElementById('lockTitle').textContent = story.title_ar;
+  document.getElementById('lockSub').textContent = 'أغلق عينيك واسترخِ... القصة تُروى لك الآن بالإسبانية.';
+  lock.classList.add('show');
+  speak(story.story_es, ()=>{ document.getElementById('lockSub').textContent = 'انتهت القصة ✅ يمكنك الخروج الآن.'; });
+}
+document.getElementById('lockStop').addEventListener('click', ()=>{
+  stopSpeak();
+  document.getElementById('lockMode').classList.remove('show');
+});
+
+/* =========================================================
+   QUIZ ENGINE
+========================================================= */
+let quiz = null;
+const QUIZ_TYPES = [
+  {id:'es_ar', label:'إسباني ← عربي', emoji:'🇪🇸'},
+  {id:'ar_es', label:'عربي ← إسباني', emoji:'🇸🇦'},
+  {id:'listen', label:'اختبار الاستماع', emoji:'🎧'},
+  {id:'type', label:'اكتب الترجمة', emoji:'⌨️'}
+];
+function renderQuizSetup(root){
+  root.innerHTML = `
+    <div class="glass-card quiz-setup">
+      <h2 style="font-size:1.3rem; margin-bottom:6px;">🧠 اختر نوع الاختبار</h2>
+      <p style="color:var(--text-soft);">10 أسئلة · 20 ثانية لكل سؤال · اربح نقاط خبرة</p>
+      <div class="type-grid" id="typeGrid">
+        ${QUIZ_TYPES.map(t=>`<button class="type-card" data-type="${t.id}"><span class="emoji">${t.emoji}</span>${t.label}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  root.querySelectorAll('[data-type]').forEach(btn=>{
+    btn.addEventListener('click', ()=> startQuiz(btn.dataset.type));
+  });
+}
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+function buildQuestions(type){
+  const pool = shuffle(WORDS).slice(0,10);
+  return pool.map(w=>{
+    if(type==='es_ar'){
+      const wrong = shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.ar);
+      return {q:w.es, answer:w.ar, options:shuffle([w.ar,...wrong]), mode:'choice', speakText:w.es};
+    }
+    if(type==='ar_es'){
+      const wrong = shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.es);
+      return {q:w.ar, answer:w.es, options:shuffle([w.es,...wrong]), mode:'choice'};
+    }
+    if(type==='listen'){
+      const wrong = shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3).map(x=>x.es);
+      return {q:'استمع واختر الكلمة الصحيحة', answer:w.es, options:shuffle([w.es,...wrong]), mode:'choice', speakText:w.es, autoSpeak:true};
+    }
+    return {q:w.es, answer:w.ar, mode:'type'};
+  });
+}
+function startQuiz(type){
+  quiz = { type, qs: buildQuestions(type), idx:0, score:0, timer:null, timeLeft:20 };
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  const root = document.getElementById('pageWrap');
+  const total = quiz.qs.length;
+  const q = quiz.qs[quiz.idx];
+  clearInterval(quiz.timer);
+  quiz.timeLeft = 20;
+  root.innerHTML = `
+    <div class="glass-card">
+      <div class="quiz-header">
+        <div>سؤال ${quiz.idx+1} / ${total}</div>
+        <div class="timer-ring" id="timerRing">${quiz.timeLeft}</div>
+      </div>
+      <div class="progress-bar"><div style="width:${(quiz.idx/total)*100}%"></div></div>
+      <div class="q-text">${q.q}</div>
+      ${q.speakText ? `<div style="text-align:center; margin-bottom:18px;"><button class="spk" style="width:52px;height:52px;font-size:1.4rem;" id="quizSpk">🔊</button></div>` : ''}
+      <div id="answerZone"></div>
+    </div>
+  `;
+  const zone = root.querySelector('#answerZone');
+  if(q.mode==='choice'){
+    zone.innerHTML = `<div class="options-grid">${q.options.map(o=>`<button class="opt-btn" data-opt="${encodeURIComponent(o)}">${o}</button>`).join('')}</div>`;
+    zone.querySelectorAll('[data-opt]').forEach(b=>b.addEventListener('click', ()=> submitAnswer(decodeURIComponent(b.dataset.opt))));
+  } else {
+    zone.innerHTML = `
+      <div class="type-answer">
+        <input type="text" id="typeInput" placeholder="اكتب الترجمة هنا...">
+        <button class="btn primary" style="margin-top:12px; width:100%;" id="typeSubmit">تحقق ✔</button>
+      </div>`;
+    zone.querySelector('#typeSubmit').addEventListener('click', ()=> submitAnswer(zone.querySelector('#typeInput').value));
+    zone.querySelector('#typeInput').addEventListener('keydown', e=>{ if(e.key==='Enter') submitAnswer(zone.querySelector('#typeInput').value); });
+  }
+  if(q.speakText){
+    const spkBtn = root.querySelector('#quizSpk');
+    spkBtn.addEventListener('click', ()=> speak(q.speakText, null, spkBtn));
+    if(q.autoSpeak) setTimeout(()=> speak(q.speakText, null, spkBtn), 300);
+  }
+  quiz.timer = setInterval(()=>{
+    quiz.timeLeft--;
+    const ring = document.getElementById('timerRing');
+    if(ring) ring.textContent = quiz.timeLeft;
+    if(quiz.timeLeft<=0){ clearInterval(quiz.timer); submitAnswer(null); }
+  },1000);
+}
+function submitAnswer(given){
+  clearInterval(quiz.timer);
+  const q = quiz.qs[quiz.idx];
+  let correct;
+  if(q.mode==='type'){
+    correct = given && given.trim().length>0 && given.trim().toLowerCase()===q.answer.trim().toLowerCase();
+  } else {
+    correct = given === q.answer;
+  }
+  if(correct){ quiz.score++; state.xp += 10; }
+  const root = document.getElementById('pageWrap');
+  const zone = root.querySelector('#answerZone');
+  if(q.mode==='choice'){
+    zone.querySelectorAll('[data-opt]').forEach(b=>{
+      const val = decodeURIComponent(b.dataset.opt);
+      if(val===q.answer) b.classList.add('correct');
+      else if(val===given) b.classList.add('wrong');
+      b.disabled = true;
+    });
+  } else {
+    zone.innerHTML += `<div style="margin-top:14px; text-align:center; font-weight:800; color:${correct?'var(--green)':'var(--red)'};">
+      ${correct ? '✔ إجابة صحيحة!' : '✘ الإجابة الصحيحة: '+q.answer}</div>`;
+  }
+  saveState();
+  setTimeout(()=>{
+    quiz.idx++;
+    if(quiz.idx >= quiz.qs.length) renderQuizResult();
+    else renderQuizQuestion();
+  }, 1200);
+}
+function renderQuizResult(){
+  const root = document.getElementById('pageWrap');
+  const total = quiz.qs.length;
+  const pct = Math.round((quiz.score/total)*100);
+  state.quizHistory.push({date:todayStr(), type:quiz.type, score:quiz.score, total});
+  saveState();
+  root.innerHTML = `
+    <div class="glass-card result-box">
+      <div class="confetti-emoji">${pct>=70?'🎉':pct>=40?'👍':'💪'}</div>
+      <div class="big">${quiz.score}/${total}</div>
+      <p style="color:var(--text-soft); margin:10px 0 20px;">نسبة الإجابات الصحيحة: ${pct}% · ربحت ${quiz.score*10} نقطة خبرة</p>
+      <div class="cta-row" style="justify-content:center;">
+        <button class="btn primary" onclick="go('quiz')">🔁 اختبار آخر</button>
+        <button class="btn gold" onclick="go('points')">🏆 شاهد نقاطي</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('streakTop').textContent = state.streak;
+}
+
+/* =========================================================
+   POINTS
+========================================================= */
+function renderPoints(root){
+  const level = Math.floor(state.xp/100)+1;
+  const pct = state.xp%100;
+  const totalQuizzes = state.quizHistory.length;
+  const avgScore = totalQuizzes ? Math.round(state.quizHistory.reduce((a,q)=>a+(q.score/q.total),0)/totalQuizzes*100) : 0;
+  root.innerHTML = `
+    <div class="glass-card" style="text-align:center;">
+      <div class="level-ring" style="--pct:${pct};"><span>Lv ${level}</span></div>
+      <h2 style="font-size:1.2rem;">${state.xp} نقطة خبرة</h2>
+      <p style="color:var(--text-soft);">تحتاج ${100-pct} نقطة للمستوى التالي</p>
+      <div class="badge-row">
+        <div class="badge"><div class="n">🔥 ${state.streak}</div><div class="l">يوم متتالي</div></div>
+        <div class="badge"><div class="n">${state.learned.length}</div><div class="l">كلمة محفوظة</div></div>
+        <div class="badge"><div class="n">${state.favorites.length}</div><div class="l">مفضلة</div></div>
+        <div class="badge"><div class="n">${totalQuizzes}</div><div class="l">اختبار مكتمل</div></div>
+      </div>
+    </div>
+    <div class="glass-card" style="margin-top:16px;">
+      <h3 style="margin-bottom:12px;">📊 أداؤك في الاختبارات</h3>
+      ${totalQuizzes===0 ? `<div class="empty">لم تخض أي اختبار بعد. ابدأ الآن من صفحة الاختبار! 🚀</div>` : `
+        <p style="color:var(--text-soft); margin-bottom:10px;">متوسط الإجابات الصحيحة: <b style="color:var(--green);">${avgScore}%</b></p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${state.quizHistory.slice(-8).reverse().map(q=>`
+            <div style="display:flex; justify-content:space-between; padding:10px 14px; background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; font-size:.85rem;">
+              <span>${q.date}</span><span>${q.score}/${q.total}</span>
+            </div>
+          `).join('')}
+        </div>
+      `}
+      <div style="text-align:center; margin-top:18px;">
+        <button class="btn ghost" id="resetBtn">♻ إعادة ضبط تقدمي</button>
+      </div>
+    </div>
+  `;
+  root.querySelector('#resetBtn').addEventListener('click', ()=>{
+    if(confirm('هل أنت متأكد؟ سيتم حذف كل تقدمك المحفوظ.')){
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderRoute();
+    }
+  });
+}
+
+/* =========================================================
+   THEME
+========================================================= */
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(){
+  document.body.classList.toggle('dark', state.theme==='dark');
+  themeBtn.textContent = state.theme==='dark' ? '☀️' : '🌙';
+}
+themeBtn.addEventListener('click', ()=>{
+  state.theme = state.theme==='dark' ? 'light' : 'dark';
+  saveState();
+  applyTheme();
+});
+applyTheme();
+
+/* =========================================================
+   OFFLINE DETECTION
+========================================================= */
+function updateOnlineStatus(){
+  document.getElementById('offlineBanner').classList.toggle('show', !navigator.onLine);
+}
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+updateOnlineStatus();
+
+/* =========================================================
+   SERVICE WORKER (offline support)
+========================================================= */
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+/* =========================================================
+   SPLASH SCREEN
+========================================================= */
+(function initSplash(){
+  const splash = document.getElementById('splashScreen');
+  const startBtn = document.getElementById('splashStart');
+  function dismiss(){
+    splash.classList.add('hide');
+    setTimeout(()=>splash.remove(), 700);
+  }
+  startBtn.addEventListener('click', dismiss);
+  setTimeout(dismiss, 6000);
+})();
+
+/* =========================================================
+   INIT
+========================================================= */
+renderRoute();
+</script>
+</body>
+</html>
